@@ -1,0 +1,122 @@
+2026-12-26T11:29:30.050Z [inf] Booting VM for replica 1
+2026-12-26T11:29:35.803Z [err] file:///app/server.js:12
+2026-12-26T11:29:35.803Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:29:35.804Z [err]                    ^
+2026-12-26T11:29:35.804Z [err] 
+2026-12-26T11:29:35.804Z [err] Error: Set SECRET
+2026-12-26T11:29:35.804Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:29:35.804Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:29:35.804Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:29:35.804Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:29:35.804Z [err] 
+2026-12-26T11:29:35.804Z [err] Node.js v24.24.0
+2026-12-26T11:29:36.661Z [err] file:///app/server.js:12
+2026-12-26T11:29:36.661Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:29:36.661Z [err]                    ^
+2026-12-26T11:29:36.661Z [err] 
+2026-12-26T11:29:36.661Z [err] Error: Set SECRET
+2026-12-26T11:29:36.661Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:29:36.661Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:29:36.661Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:29:36.661Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:29:36.661Z [err] 
+2026-12-26T11:29:36.661Z [err] Node.js v24.24.0
+2026-12-26T11:29:37.665Z [err] file:///app/server.js:12
+2026-12-26T11:29:37.665Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:29:37.665Z [err]                    ^
+2026-12-26T11:29:37.665Z [err] 
+2026-12-26T11:29:37.665Z [err] Error: Set SECRET
+2026-12-26T11:29:37.665Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:29:37.665Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:29:37.665Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:29:37.665Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:29:37.665Z [err] 
+2026-12-26T11:29:37.665Z [err] Node.js v24.24.0
+2026-12-26T11:29:39.088Z [err] file:///app/server.js:12
+2026-12-26T11:29:39.088Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:29:39.088Z [err]                    ^
+2026-12-26T11:29:39.088Z [err] 
+2026-12-26T11:29:39.088Z [err] Error: Set SECRET
+2026-12-26T11:29:39.088Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:29:39.088Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:29:39.088Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:29:39.088Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:29:39.088Z [err] 
+2026-12-26T11:29:39.088Z [err] Node.js v24.24.0
+2026-12-26T11:29:41.050Z [err] file:///app/server.js:12
+2026-12-26T11:29:41.050Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:29:41.050Z [err]                    ^
+2026-12-26T11:29:41.050Z [err] 
+2026-12-26T11:29:41.050Z [err] Error: Set SECRET
+2026-12-26T11:29:41.050Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:29:41.050Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:29:41.050Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:29:41.050Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:29:41.050Z [err] 
+2026-12-26T11:29:41.050Z [err] Node.js v24.24.0
+2026-12-26T11:29:43.923Z [err] file:///app/server.js:12
+2026-12-26T11:29:43.924Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:29:43.924Z [err]                    ^
+2026-12-26T11:29:43.924Z [err] 
+2026-12-26T11:29:43.924Z [err] Error: Set SECRET
+2026-12-26T11:29:43.924Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:29:43.924Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:29:43.924Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:29:43.924Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:29:43.924Z [err] 
+2026-12-26T11:29:43.924Z [err] Node.js v24.24.0
+2026-12-26T11:29:47.979Z [err] file:///app/server.js:12
+2026-12-26T11:29:47.979Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:29:47.979Z [err]                    ^
+2026-12-26T11:29:47.979Z [err] 
+2026-12-26T11:29:47.979Z [err] Error: Set SECRET
+2026-12-26T11:29:47.979Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:29:47.979Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:29:47.979Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:29:47.979Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:29:47.979Z [err] 
+2026-12-26T11:29:47.979Z [err] Node.js v24.24.0
+2026-12-26T11:29:54.037Z [err] file:///app/server.js:12
+2026-12-26T11:29:54.037Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:29:54.037Z [err]                    ^
+2026-12-26T11:29:54.037Z [err] 
+2026-12-26T11:29:54.037Z [err] Error: Set SECRET
+2026-12-26T11:29:54.037Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:29:54.037Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:29:54.037Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:29:54.037Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:29:54.037Z [err] 
+2026-12-26T11:29:54.037Z [err] Node.js v24.24.0
+2026-12-26T11:30:03.017Z [err] file:///app/server.js:12
+2026-12-26T11:30:03.017Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:30:03.017Z [err]                    ^
+2026-12-26T11:30:03.017Z [err] 
+2026-12-26T11:30:03.017Z [err] Error: Set SECRET
+2026-12-26T11:30:03.017Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:30:03.017Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:30:03.017Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:30:03.017Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:30:03.017Z [err] 
+2026-12-26T11:30:03.017Z [err] Node.js v24.24.0
+2026-12-26T11:30:16.349Z [err] file:///app/server.js:12
+2026-12-26T11:30:16.349Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:30:16.349Z [err]                    ^
+2026-12-26T11:30:16.349Z [err] 
+2026-12-26T11:30:16.349Z [err] Error: Set SECRET
+2026-12-26T11:30:16.349Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:30:16.349Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:30:16.349Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:30:16.349Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:30:16.349Z [err] 
+2026-12-26T11:30:16.349Z [err] Node.js v24.24.0
+2026-12-26T11:30:36.152Z [err] file:///app/server.js:12
+2026-12-26T11:30:36.152Z [err] if (!SECRET) throw new Error('Set SECRET');
+2026-12-26T11:30:36.152Z [err]                    ^
+2026-12-26T11:30:36.152Z [err] 
+2026-12-26T11:30:36.152Z [err] Error: Set SECRET
+2026-12-26T11:30:36.152Z [err]     at file:///app/server.js:12:20
+2026-12-26T11:30:36.152Z [err]     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+2026-12-26T11:30:36.152Z [err]     at async node:internal/modules/esm/loader:647:26
+2026-12-26T11:30:36.152Z [err]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+2026-12-26T11:30:36.152Z [err] 
+2026-12-26T11:30:36.152Z [err] Node.js v24.24.0

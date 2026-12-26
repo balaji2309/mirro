@@ -1,0 +1,199 @@
+2026-12-26T11:52:22.780Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:23.591Z [err] file:///app/ai.js:32
+2026-12-26T11:52:23.591Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:23.591Z [err]                          ^
+2026-12-26T11:52:23.591Z [err] 
+2026-12-26T11:52:23.591Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:23.591Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:23.591Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:23.591Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:23.591Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:23.591Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:23.591Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:23.591Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:23.591Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:23.591Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:23.591Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:23.591Z [err] 
+2026-12-26T11:52:23.591Z [err] Node.js v24.24.0
+2026-12-26T11:52:23.831Z [inf] Starting Container
+2026-12-26T11:52:25.743Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:25.775Z [err] file:///app/ai.js:32
+2026-12-26T11:52:25.775Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:25.775Z [err]                          ^
+2026-12-26T11:52:25.775Z [err] 
+2026-12-26T11:52:25.775Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:25.775Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:25.775Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:25.775Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:25.775Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:25.775Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:25.775Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:25.775Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:25.775Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:25.775Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:25.775Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:25.775Z [err] 
+2026-12-26T11:52:25.775Z [err] Node.js v24.24.0
+2026-12-26T11:52:27.785Z [err] file:///app/ai.js:32
+2026-12-26T11:52:27.785Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:27.785Z [err]                          ^
+2026-12-26T11:52:27.785Z [err] 
+2026-12-26T11:52:27.785Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:27.785Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:27.785Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:27.785Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:27.785Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:27.785Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:27.785Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:27.785Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:27.785Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:27.785Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:27.785Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:27.785Z [err] 
+2026-12-26T11:52:27.785Z [err] Node.js v24.24.0
+2026-12-26T11:52:27.833Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:29.842Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:29.879Z [err] file:///app/ai.js:32
+2026-12-26T11:52:29.879Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:29.879Z [err]                          ^
+2026-12-26T11:52:29.879Z [err] 
+2026-12-26T11:52:29.879Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:29.879Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:29.879Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:29.879Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:29.879Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:29.879Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:29.879Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:29.879Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:29.879Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:29.879Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:29.879Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:29.879Z [err] 
+2026-12-26T11:52:29.879Z [err] Node.js v24.24.0
+2026-12-26T11:52:32.835Z [err] file:///app/ai.js:32
+2026-12-26T11:52:32.835Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:32.835Z [err]                          ^
+2026-12-26T11:52:32.835Z [err] 
+2026-12-26T11:52:32.835Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:32.835Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:32.835Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:32.835Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:32.835Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:32.835Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:32.835Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:32.835Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:32.835Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:32.835Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:32.835Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:32.835Z [err] 
+2026-12-26T11:52:32.835Z [err] Node.js v24.24.0
+2026-12-26T11:52:32.998Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:34.124Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:34.361Z [err] file:///app/ai.js:32
+2026-12-26T11:52:34.361Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:34.361Z [err]                          ^
+2026-12-26T11:52:34.361Z [err] 
+2026-12-26T11:52:34.361Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:34.361Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:34.361Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:34.361Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:34.361Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:34.361Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:34.361Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:34.361Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:34.361Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:34.361Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:34.361Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:34.361Z [err] 
+2026-12-26T11:52:34.361Z [err] Node.js v24.24.0
+2026-12-26T11:52:36.157Z [err] file:///app/ai.js:32
+2026-12-26T11:52:36.157Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:36.157Z [err]                          ^
+2026-12-26T11:52:36.157Z [err] 
+2026-12-26T11:52:36.157Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:36.157Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:36.157Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:36.157Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:36.157Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:36.157Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:36.157Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:36.157Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:36.157Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:36.157Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:36.157Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:36.157Z [err] 
+2026-12-26T11:52:36.157Z [err] Node.js v24.24.0
+2026-12-26T11:52:36.202Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:38.395Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:38.934Z [err] file:///app/ai.js:32
+2026-12-26T11:52:38.934Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:38.934Z [err]                          ^
+2026-12-26T11:52:38.934Z [err] 
+2026-12-26T11:52:38.934Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:38.934Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:38.934Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:38.934Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:38.934Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:38.934Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:38.934Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:38.934Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:38.934Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:38.934Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:38.934Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:38.934Z [err] 
+2026-12-26T11:52:38.934Z [err] Node.js v24.24.0
+2026-12-26T11:52:40.402Z [err] file:///app/ai.js:32
+2026-12-26T11:52:40.402Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:40.402Z [err]                          ^
+2026-12-26T11:52:40.402Z [err] 
+2026-12-26T11:52:40.402Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:40.402Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:40.402Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:40.402Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:40.402Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:40.402Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:40.402Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:40.402Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:40.402Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:40.402Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:40.402Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:40.402Z [err] 
+2026-12-26T11:52:40.402Z [err] Node.js v24.24.0
+2026-12-26T11:52:40.996Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:42.135Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:42.400Z [err] file:///app/ai.js:32
+2026-12-26T11:52:42.400Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:42.400Z [err]                          ^
+2026-12-26T11:52:42.400Z [err] 
+2026-12-26T11:52:42.400Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:42.400Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:42.400Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:42.400Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:42.400Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:42.400Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:42.400Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:42.400Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:42.400Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:42.400Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:42.400Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:42.400Z [err] 
+2026-12-26T11:52:42.400Z [err] Node.js v24.24.0
+2026-12-26T11:52:44.293Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/d0a03be4-7113-48b9-8b0a-46815f117a4b/vol_kmarrmchhnr3xpsq
+2026-12-26T11:52:44.441Z [err] file:///app/ai.js:32
+2026-12-26T11:52:44.441Z [err]   const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+2026-12-26T11:52:44.441Z [err]                          ^
+2026-12-26T11:52:44.441Z [err] 
+2026-12-26T11:52:44.441Z [err] SyntaxError: Unexpected token '&'
+2026-12-26T11:52:44.441Z [err]     at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+2026-12-26T11:52:44.441Z [err]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+2026-12-26T11:52:44.441Z [err]     at #translate (node:internal/modules/esm/loader:438:20)
+2026-12-26T11:52:44.441Z [err]     at afterLoad (node:internal/modules/esm/loader:506:29)
+2026-12-26T11:52:44.441Z [err]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+2026-12-26T11:52:44.441Z [err]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+2026-12-26T11:52:44.441Z [err]     at afterResolve (node:internal/modules/esm/loader:611:52)
+2026-12-26T11:52:44.441Z [err]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+2026-12-26T11:52:44.441Z [err]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-26T11:52:44.441Z [err]     at ModuleJob.link (node:internal/modules/esm/module_job:381:17)
+2026-12-26T11:52:44.441Z [err] 
+2026-12-26T11:52:44.441Z [err] Node.js v24.24.0

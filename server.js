@@ -6,12 +6,13 @@ import { WebSocketServer } from 'ws';
 import { Server } from '@hocuspocus/server';
 import * as Y from 'yjs';
 import { mountAI } from './ai.js';
+import { mountCollab } from './collab.js';
 import { createAccounts } from './accounts.js';
 
 const SECRET = process.env.SECRET;
 if (!SECRET) throw new Error('Set SECRET');
 const db = new DatabaseSync(process.env.DB_PATH || 'mirro.db');
-db.exec('PRAGMA journal_mode = WAL');
+db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL');
 db.exec('CREATE TABLE IF NOT EXISTS updates(seq INTEGER PRIMARY KEY, board TEXT, data BLOB); CREATE INDEX IF NOT EXISTS ub ON updates(board)');
 const insert = db.prepare('INSERT INTO updates(board,data) VALUES(?,?)');
 const select = db.prepare('SELECT data FROM updates WHERE board=? ORDER BY seq');
@@ -36,6 +37,16 @@ function verify(token, board) {
   return role ? { ...p, role } : null;
 }
 
+// Replace a board's update log with one snapshot, atomically.
+function compact(board, document) {
+  db.exec('BEGIN');
+  try {
+    remove.run(board);
+    insert.run(board, Buffer.from(Y.encodeStateAsUpdate(document)));
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
+}
+
 const sync = Server.configure({
   quiet: true,
   async onAuthenticate({ token, documentName, connection }) {
@@ -47,16 +58,13 @@ const sync = Server.configure({
   async onLoadDocument({ document, documentName }) {
     const rows = select.all(documentName);
     for (const r of rows) Y.applyUpdate(document, r.data);
-    if (rows.length > 500) { // compaction
-      db.exec('BEGIN');
-      try {
-        remove.run(documentName);
-        insert.run(documentName, Buffer.from(Y.encodeStateAsUpdate(document)));
-        db.exec('COMMIT');
-      } catch (e) { db.exec('ROLLBACK'); throw e; }
-    }
+    if (rows.length > 500) compact(documentName, document);
     // Attached after loading, so stored updates are not saved twice.
-    document.on('update', u => insert.run(documentName, Buffer.from(u)));
+    let pending = 0;
+    document.on('update', u => {
+      insert.run(documentName, Buffer.from(u));
+      if (++pending >= 500) { compact(documentName, document); pending = 0; }
+    });
   },
 });
 
@@ -74,11 +82,19 @@ function write(obj, body) {
     t.insert(0, body.text);
   }
 }
+// Keep a board loaded between REST calls; release it after a minute idle.
+const live = new Map();
 async function withDoc(board, fn) {
-  const conn = await sync.openDirectConnection(board);
+  let entry = live.get(board);
+  if (!entry) live.set(board, entry = { conn: sync.openDirectConnection(board) });
+  clearTimeout(entry.timer);
+  entry.timer = setTimeout(async () => {
+    live.delete(board);
+    await (await entry.conn).disconnect();
+  }, 60000).unref();
+  const conn = await entry.conn;
   let out;
-  try { await conn.transact(doc => { out = fn(doc.getMap('objects'), doc); }); }
-  finally { await conn.disconnect(); }
+  await conn.transact(doc => { out = fn(doc.getMap('objects'), doc); });
   return out;
 }
 const route = (roles, fn) => async (req, res) => {
@@ -126,7 +142,8 @@ app.patch('/api/boards/:board/objects/:id', route(['owner', 'editor'], async (re
   res.status(found ? 200 : 404).json(found ? { id: req.params.id } : { error: 'not found' });
 }));
 
-accounts.mount({ app, sign, open, kick: board => sync.closeConnections(board) });
+const auth = accounts.mount({ app, sign, open, kick: board => sync.closeConnections(board) });
+mountCollab({ app, db, route, withDoc, auth }).setReader(req => verify(req.headers.authorization?.replace(/^Bearer /, ''), req.params.board));
 mountAI({ app, db, route, withDoc });
 
 const server = http.createServer(app);

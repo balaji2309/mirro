@@ -28,3 +28,6 @@ button{cursor:pointer}button:hover{border-color:var(--blue)}button:disabled{opac
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0}
 dialog{padding:20px;width:min(380px,92vw)}dialog::backdrop{background:#1d243366}dialog input,dialog select{width:100%;margin:8px 0}
 .bar .swatch{border-color:#9aa3b5}
+#panel{position:fixed;z-index:6;top:64px;right:8px;bottom:80px;width:min(300px,calc(100% - 16px));overflow:auto;overflow-wrap:anywhere;padding:14px}
+#panel input{width:100%;margin:6px 0}#panel small{display:block;margin-top:8px}
+#world .commented{border:2px dashed #e8590c}#world.far textarea{box-shadow:none;color:transparent}

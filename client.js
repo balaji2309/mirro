@@ -1,4 +1,5 @@
 import * as Y from 'yjs';
+import { initPanels } from './panels.js';
 import { HocuspocusProvider } from '@hocuspocus/provider';
 import { IndexeddbPersistence } from 'y-indexeddb';
 
@@ -72,38 +73,55 @@ function start() {
     while (e < a.length - s && e < b.length - s && a[a.length - 1 - e] === b[b.length - 1 - e]) e++;
     doc.transact(() => { t.delete(s, a.length - s - e); t.insert(s, b.slice(s, b.length - e)); });
   }
+  let panels, frame = 0;
+  const schedule = () => { frame ||= requestAnimationFrame(() => { frame = 0; render(); }); };
+  function geometry(o) {
+    let x = o.get('x'), y = o.get('y'), w = o.get('w'), h = o.get('h'), turn = 0;
+    if (o.get('type') === 'connector') {
+      if (o.get('from')) {
+        const a = objects.get(o.get('from')), b = objects.get(o.get('to'));
+        if (!a || !b) return null;
+        x = a.get('x') + a.get('w') / 2; y = a.get('y') + a.get('h') / 2;
+        w = b.get('x') + b.get('w') / 2 - x; h = b.get('y') + b.get('h') / 2 - y;
+      }
+      const box = [Math.min(x, x + w), Math.min(y, y + h), Math.max(x, x + w), Math.max(y, y + h)];
+      turn = Math.atan2(h, w); w = Math.hypot(w, h); y -= 1.5; h = 3;
+      return { x, y, w, h, turn, box };
+    }
+    return { x, y, w, h, turn, box: [x, y, x + w, y + h] };
+  }
   function render() {
-    for (const [id, el] of els) if (!objects.has(id)) { el.remove(); els.delete(id); picked.delete(id); }
+    // Only objects near the viewport get DOM nodes.
+    const left = (-view.x - 200) / view.z, top = (-view.y - 200) / view.z;
+    const right = (innerWidth - view.x + 200) / view.z, bottom = (innerHeight - view.y + 200) / view.z;
+    for (const id of picked) if (!objects.has(id)) picked.delete(id);
+    const shown = new Set();
+    world.classList.toggle('far', view.z < 0.4);
     for (const [id, o] of objects) {
+      const g = geometry(o);
+      if (!g || g.box[2] < left || g.box[0] > right || g.box[3] < top || g.box[1] > bottom) continue;
+      shown.add(id);
       let el = els.get(id);
       if (!el) {
         el = document.createElement('textarea');
-        el.dataset.id = id; el.readOnly = true;
+        el.dataset.id = id; el.readOnly = true; el.spellcheck = false;
         el.oninput = () => write(el, objects.get(id));
         el.ondblclick = () => { if (canEdit) { el.readOnly = false; el.focus(); } };
         el.onblur = () => { el.readOnly = true; undo.stopCapturing(); };
         els.set(id, el); world.append(el);
       }
       const type = o.get('type');
-      el.className = type + (picked.has(id) ? ' picked' : '');
-      let { x, y, w, h } = o.toJSON(), turn = 0;
-      if (type === 'connector') {
-        const ends = [o.get('from'), o.get('to')].map(k => objects.get(k));
-        el.hidden = !!o.get('from') && !(ends[0] && ends[1]);
-        if (ends[0] && ends[1]) {
-          const [p, q] = ends.map(n => [n.get('x') + n.get('w') / 2, n.get('y') + n.get('h') / 2]);
-          [x, y, w, h] = [p[0], p[1], q[0] - p[0], q[1] - p[1]];
-        }
-        turn = Math.atan2(h, w); w = Math.hypot(w, h); y -= 1.5; h = 3;
-      }
-      Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px',
-        transform: turn ? `rotate(${turn}rad)` : '', background: type === 'connector' ? '' : o.get('color') || (type === 'sticky' ? COLORS[0] : '') });
+      el.className = type + (picked.has(id) ? ' picked' : '') + (panels?.commented.has(id) ? ' commented' : '');
+      Object.assign(el.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px',
+        transform: g.turn ? `rotate(${g.turn}rad)` : '', background: type === 'connector' ? '' : o.get('color') || (type === 'sticky' ? COLORS[0] : '') });
       const text = o.get('text').toString();
       if (el.value !== text) el.value = text;
     }
+    for (const [id, el] of els) if (!shown.has(id)) { el.remove(); els.delete(id); }
     const one = picked.size === 1 && objects.get([...picked][0]);
     handle.hidden = !canEdit || !one || one.get('type') === 'connector';
     if (!handle.hidden) { handle.style.left = one.get('x') + one.get('w') + 'px'; handle.style.top = one.get('y') + one.get('h') + 'px'; }
+    panels?.selection();
   }
   objects.observeDeep(render);
 
@@ -112,6 +130,7 @@ function start() {
     stage.style.backgroundPosition = `${view.x}px ${view.y}px`;
     stage.style.backgroundSize = `${24 * view.z}px ${24 * view.z}px`;
     $('zoom').textContent = Math.round(view.z * 100) + '%';
+    schedule();
   }
   stage.onpointerdown = e => {
     const id = e.target.dataset.id, p = point(e), o = id && objects.get(id);
@@ -178,6 +197,8 @@ function start() {
   $('delete').onclick = remove; $('zoom').onclick = () => zoom(1, innerWidth / 2, innerHeight / 2);
   for (const k of ['undo', 'redo', 'delete']) $(k).disabled = !canEdit;
   setTool('select');
+  addEventListener('resize', schedule);
+  panels = initPanels({ board, token, role, doc, picked, objects, redraw: schedule });
   $('share').hidden = role !== 'owner';
   $('share').onclick = async () => {
     const chosen = await modal('Share link role', { options: ['viewer', 'commenter', 'editor'] });

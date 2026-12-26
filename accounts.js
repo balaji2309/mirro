@@ -121,6 +121,7 @@ export function createAccounts(db) {
       if (!(RANK[old] >= RANK[link.role])) run('INSERT OR REPLACE INTO board_members VALUES(?,?,?)', link.board, uid, link.role);
       res.json({ board: link.board });
     }));
+    return auth;
   }
   return { roleOf, mount };
 }

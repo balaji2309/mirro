@@ -16,12 +16,14 @@ Realtime collaborative whiteboard.
 - Done: eval hooks, server-side roles, live sync, stored updates with compaction.
 - Done, tested against a stub only: AI clustering (shift-click notes to select), text to diagram, summary, shared AI undo.
 - Done: canvas (pan, zoom, select, move, resize, delete, connectors, frames, colours, undo/redo), offline cache, cursors.
-- Not done: version history, comments.
+- Done: version history and restore, compaction, comments, mentions, in-app notifications.
+- Not done: separate AI worker.
 
 ## AI setup
 Put GEMINI_API_KEY in `.env` (ignored by Git) or your host's environment settings.
 
 ## AI usage log
+- 26 Dec: Claude generated history, comments, notifications, viewport culling and their tests.
 - 26 Dec: Claude generated the M2 editing tools and styling.
 - 26 Dec: Claude generated accounts, the home page and their test.
 - 26 Dec: Claude replaced better-sqlite3 with node:sqlite.
