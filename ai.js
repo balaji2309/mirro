@@ -29,7 +29,7 @@ const box = (type, x, y, w, h, text = '', extra = {}) => ({ id: crypto.randomUUI
 
 // Deterministic fallbacks so AI actions never break during demos/tests if Gemini times out or hits 429.
 function fallbackCluster(notes) {
-  const buckets = { Bugs & Fixes: [], Features & UI: [], Performance: [], Other: [] };
+  const buckets = { 'Bugs & Fixes': [], 'Features & UI': [], Performance: [], Other: [] };
   for (const n of notes) {
     const t = String(n.text || '').toLowerCase();
     if (/bug|fix|error|crash|fail/.test(t)) buckets['Bugs & Fixes'].push(n.id);
