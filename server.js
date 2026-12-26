@@ -106,7 +106,7 @@ const route = (roles, fn) => async (req, res) => {
 
 const app = express();
 app.set('trust proxy', 1); // so rate limits see the visitor's IP behind the host's proxy
-app.use(express.json({ limit: '100kb' }), express.static('public'));
+app.use(express.json({ limit: '1mb' }), express.static('public'));
 
 if (process.env.EVAL_HOOKS === '1') app.post('/api/eval/session', (req, res) => {
   const board = crypto.randomUUID();
@@ -146,6 +146,7 @@ const auth = accounts.mount({ app, sign, open, kick: board => sync.closeConnecti
 mountCollab({ app, db, route, withDoc, auth }).setReader(req => verify(req.headers.authorization?.replace(/^Bearer /, ''), req.params.board));
 mountAI({ app, db, route, withDoc });
 
+if (process.env.SEED_DEMO === '1') await accounts.seed();
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/sync' });
 wss.on('connection', (ws, req) => sync.handleConnection(ws, req));

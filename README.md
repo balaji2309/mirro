@@ -1,34 +1,45 @@
 # Mirro
-Realtime collaborative whiteboard.
+Realtime collaborative whiteboard with an AI facilitator. See ARCHITECTURE.md.
 
 ## Setup (Node 22.13 or newer)
     npm install
-    cp .env.example .env    # set SECRET
+    cp .env.example .env
     npm run build
-    node --env-file=.env server.js
+    node --env-file=.env start.js
     npm test
 
-## Test logins
-`curl -X POST localhost:3000/api/eval/session`, then open `http://localhost:3000/#board=BOARD_ID&token=TOKEN`.
+## Environment (.env.example)
+| Name | Purpose |
+|---|---|
+| SECRET | Required. Long random string that signs tokens |
+| GEMINI_API_KEY | Required for AI. Never commit it |
+| GEMINI_MODEL | Gemini model name |
+| EVAL_HOOKS | 1 enables POST /api/eval/session |
+| SEED_DEMO | 1 creates the public demo logins |
+| PORT, DB_PATH | Port and SQLite file (/data/mirro.db in Docker) |
+
+## Test logins (with SEED_DEMO=1)
+Open `/home.html`. Password for all: `mirro-demo-2026`
+
+owner@demo.mirro, editor@demo.mirro, commenter@demo.mirro, viewer@demo.mirro
 
 ## Feature status
-- Done: signup, login, workspaces, boards, member roles, share links.
-- Done: eval hooks, server-side roles, live sync, stored updates with compaction.
-- Done, tested against a stub only: AI clustering (shift-click notes to select), text to diagram, summary, shared AI undo.
-- Done: canvas (pan, zoom, select, move, resize, delete, connectors, frames, colours, undo/redo), offline cache, cursors.
-- Done: version history and restore, compaction, comments, mentions, in-app notifications.
-- Not done: separate AI worker.
+| Area | Status |
+|---|---|
+| M1 auth, workspaces, roles, share links | Done |
+| M2 canvas, per-user undo/redo | Done. No pinch zoom |
+| M3 sync, cursors, offline cache | Done. Reloading the page while offline is not supported |
+| M4 compaction, restore, 2,000 objects | Done |
+| M5 comments, mentions, notifications | Done. One flat thread per object, in-app alerts only |
+| M6 cluster, diagram, summary, shared undo | Done. Separate worker process |
+| Export, templates, bonus features | Not done |
 
-## AI setup
-Put GEMINI_API_KEY in `.env` (ignored by Git) or your host's environment settings.
+## Tests
+`npm test` covers sync, role checks, AI diagram and undo (stubbed Gemini), accounts, restore and comment roles.
+`scripts/seed.js <url> <boardId> <token>` adds 2,000 objects.
 
 ## AI usage log
-- 26 Dec: Claude generated history, comments, notifications, viewport culling and their tests.
-- 26 Dec: Claude generated the M2 editing tools and styling.
-- 26 Dec: Claude generated accounts, the home page and their test.
-- 26 Dec: Claude replaced better-sqlite3 with node:sqlite.
-- 26 Dec: Claude generated the AI facilitator and its test.
-- 26 Dec: Claude generated the initial server, client, smoke test and docs.
-
-## Deploy
-Use an always-on Docker host with a persistent disk mounted at `/data`. Set `SECRET`, `EVAL_HOOKS=1`, `GEMINI_API_KEY` and `GEMINI_MODEL` in the host's settings. Run one instance only.
+Claude (Anthropic) wrote the code, tests and documentation from my requests.
+- 26 Dec: sync server, eval hooks, canvas, AI facilitator.
+- 26 Dec: node:sqlite swap, accounts and sharing, editing tools and styling, Dockerfile.
+- 26 Dec: history, comments, notifications, 2,000-object optimisation, separate worker, docs.

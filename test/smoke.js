@@ -8,7 +8,7 @@ import { HocuspocusProvider, HocuspocusProviderWebsocket } from '@hocuspocus/pro
 const env = { ...process.env, SECRET: 'test', EVAL_HOOKS: '1', PORT: '3999', GEMINI_API_KEY: 'stub', GEMINI_URL: 'http://localhost:3998', DB_PATH: ':memory:' };
 const reply = { nodes: [{ key: 'a', label: 'API' }, { key: 'b', label: 'DB' }], edges: [{ from: 'a', to: 'b' }] };
 const stub = http.createServer((_, res) => res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }))).listen(3998);
-const server = spawn('node', ['server.js'], { env, stdio: ['ignore', 'pipe', 'inherit'] });
+const server = spawn('node', ['start.js'], { env, stdio: ['ignore', 'pipe', 'inherit'] });
 await new Promise(r => server.stdout.once('data', r));
 const base = 'http://localhost:3999';
 const wait = () => new Promise(r => setTimeout(r, 800));
@@ -40,7 +40,7 @@ try {
   const ai = (path, body) => fetch(`${base}/api/boards/${s.board_id}/ai${path}`, { method: 'POST',
     headers: { authorization: `Bearer ${s.editor_token}`, 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const { job_id } = await (await ai('', { kind: 'diagram', prompt: 'x' })).json();
-  await wait();
+  await wait(); await wait();
   assert.equal(clients[0].doc.getMap('objects').size, 33, 'diagram synced');
   assert((await ai(`/${job_id}/undo`)).ok);
   await wait();

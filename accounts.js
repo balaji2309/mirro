@@ -95,7 +95,8 @@ export function createAccounts(db) {
     app.post('/api/boards/:board/token', auth((req, res, uid) => {
       const { board } = req.params, role = roleOf(board, uid);
       if (!role) return fail(res, 403, 'No access to this board');
-      res.json({ token: sign({ board, uid, user: uid, role, exp: Date.now() + DAY }) });
+      const { name } = get('SELECT name FROM users WHERE id=?', uid);
+      res.json({ token: sign({ board, uid, name, user: uid, role, exp: Date.now() + DAY }) });
     }));
     app.post('/api/boards/:board/links', auth((req, res, uid) => {
       const { board } = req.params, role = req.body?.role;
@@ -123,5 +124,16 @@ export function createAccounts(db) {
     }));
     return auth;
   }
-  return { roleOf, mount };
+  // Public demo logins. Roles are reset on every start.
+  async function seed() {
+    run('INSERT OR IGNORE INTO workspaces VALUES(?,?)', 'demo', 'Demo workspace');
+    run('INSERT OR IGNORE INTO boards VALUES(?,?,?)', 'demo-board', 'demo', 'Demo board');
+    for (const role of Object.keys(RANK)) {
+      const salt = crypto.randomBytes(16).toString('hex');
+      const hash = (await scrypt('mirro-demo-2026', salt, 64)).toString('hex');
+      run('INSERT OR IGNORE INTO users VALUES(?,?,?,?,?)', `demo-${role}`, `${role}@demo.mirro`, `Demo ${role}`, salt, hash);
+      run('INSERT OR REPLACE INTO ws_members VALUES(?,?,?)', 'demo', `demo-${role}`, role);
+    }
+  }
+  return { roleOf, mount, seed };
 }

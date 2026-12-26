@@ -10,7 +10,7 @@ if (!board || !token) location.replace('/home.html' + location.hash);
 else start();
 
 function start() {
-  const claims = JSON.parse(atob(token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
+  const claims = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
   const role = claims.role;
   const canEdit = role === 'owner' || role === 'editor';
   const doc = new Y.Doc(), objects = doc.getMap('objects');
@@ -169,7 +169,7 @@ function start() {
   // Double-click reaches the textarea because pointerdown only cancels text selection.
   addEventListener('pointermove', e => {
     const p = point(e);
-    provider.setAwarenessField('cursor', { ...p, name: role });
+    provider.setAwarenessField('cursor', { ...p, name: claims.name || role });
     if (!drag) return;
     if (drag.pan) { view.x = drag.x + e.clientX - drag.sx; view.y = drag.y + e.clientY - drag.sy; return move(); }
     const dx = p.x - drag.p.x, dy = p.y - drag.p.y;
