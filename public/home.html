@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mirro</title>
+<link rel="stylesheet" href="styles.css">
+<main class="page"><p id="msg" role="alert"></p>
+<div id="login" class="card"><h1>Mirro</h1><input id="name" placeholder="Name (sign up only)"><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><button id="in" class="primary">Log in</button><button id="up">Sign up</button></div>
+<div id="app"></div></main>
+<script src="ui.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const join = new URLSearchParams(location.hash.slice(1)).get('join');
+let session = localStorage.getItem('session');
+async function api(path, method = 'GET', body) {
+  const r = await fetch('/api' + path, { method, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + session }, body: body && JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) { $('msg').textContent = data.error; if (r.status === 401) $('login').hidden = false; throw new Error(data.error); }
+  $('msg').textContent = '';
+  return data;
+}
+function el(tag, text, onclick) { const e = document.createElement(tag); e.textContent = text; if (onclick) e.onclick = onclick; return e; }
+async function open_(id) { const { token } = await api(`/boards/${id}/token`, 'POST'); location.href = `/#board=${id}&token=${token}`; }
+const ask = (label, fn) => el('button', label, async () => { const v = await modal(label); if (v) { await fn(v); show(); } });
+async function show() {
+  if (join) { const { board } = await api('/join', 'POST', { token: join }); return open_(board); }
+  const { workspaces, shared } = await api('/home');
+  $('login').hidden = true;
+  const boardItem = (b, owner) => {
+    const li = el('div', ''); li.className = 'card';
+    li.append(el('button', b.name, () => open_(b.id)));
+    if (owner) li.append(el('button', 'Create share link', async () => {
+      const role = await modal('Share link role', { options: ['viewer', 'commenter', 'editor'] });
+      if (!role) return;
+      const { token } = await api(`/boards/${b.id}/links`, 'POST', { role });
+      modal('Copy this link', { value: `${location.origin}/home.html#join=${token}` });
+    }), el('button', 'Revoke links', async () => { await api(`/boards/${b.id}/links`, 'DELETE'); $('msg').textContent = 'Links revoked'; }));
+    return li;
+  };
+  $('app').replaceChildren(el('button', 'Log out', () => { localStorage.removeItem('session'); location.reload(); }),
+    ask('New workspace', name => api('/workspaces', 'POST', { name })));
+  for (const w of workspaces) {
+    const boards = el('div', ''), members = el('div', ''), owner = w.role === 'owner';
+    boards.className = 'grid'; members.className = 'card';
+    boards.append(...w.boards.map(b => boardItem(b, owner)));
+    for (const m of w.members) {
+      const li = el('div', `${m.name} (${m.email}) `), pick = el('select', '');
+      pick.append(...['owner', 'editor', 'commenter', 'viewer', 'none'].map(r => el('option', r)));
+      pick.value = m.role; pick.disabled = !owner;
+      pick.onchange = () => api(`/workspaces/${w.id}/members`, 'PUT', { email: m.email, role: pick.value }).finally(show);
+      li.className = 'row'; li.append(pick); members.append(li);
+    }
+    $('app').append(el('h2', w.name), boards, ask('New board', name => api(`/workspaces/${w.id}/boards`, 'POST', { name })), el('h3', 'Members'), members);
+    if (owner) $('app').append(ask('Add member by email', email => api(`/workspaces/${w.id}/members`, 'PUT', { email, role: 'viewer' })));
+  }
+  if (shared.length) $('app').append(el('h2', 'Shared with me'), Object.assign(el('div', ''), { className: 'grid' }));
+  if (shared.length) $('app').lastChild.append(...shared.map(b => boardItem(b, false)));
+}
+for (const [id, path] of [['in', '/login'], ['up', '/signup']]) $(id).onclick = async () => {
+  const r = await api(path, 'POST', { name: $('name').value, email: $('email').value, password: $('password').value });
+  localStorage.setItem('session', session = r.session); show();
+};
+if (session) show();
+</script>
